@@ -5,7 +5,6 @@ PDFだけでなく、Word、Excel、CSV、画像ファイルなど、あらゆ�
 
 ## 🚀 デモ
 **[👉 アプリを試す (Streamlit Cloud)](https://gemini-pdf-chat-ng5jdhdtphkb3rw2fecb22.streamlit.app/)**
-*(※ご自身のデモURLがあれば書き換えてください)*
 
 ## ✨ 主な機能 (Features)
 
