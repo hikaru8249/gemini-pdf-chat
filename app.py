@@ -68,7 +68,11 @@ with st.sidebar:
         # モデル選択
         selected_model = st.selectbox(
             "使用モデル",
-            ["models/gemini-3-flash-preview"],
+            [
+                "models/gemini-2.5-flash-preview-05-20",
+                "models/gemini-2.5-pro-preview-05-06",
+                "models/gemini-3-flash-preview",
+            ],
             index=0,
             help="Flash: 高速・軽量 / Pro: 高性能"
         )
@@ -133,7 +137,8 @@ if uploaded_files:
         if st.session_state.last_source_nodes:
             with st.expander("🔍 参照ソースを確認"):
                 for node in st.session_state.last_source_nodes:
-                    st.info(f"{node.metadata.get('file_name')} (Score: {node.score:.2f})\n{node.text[:100]}...")
+                    score_str = f"{node.score:.2f}" if node.score is not None else "N/A"
+                    st.info(f"{node.metadata.get('file_name')} (Score: {score_str})\n{node.text[:100]}...")
 
     # --- チャット入力欄 ---
     if prompt := st.chat_input("質問を入力してください..."):
